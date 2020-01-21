@@ -27,7 +27,7 @@ When invoking the script, you will have to pass the placeholder values as a dict
 }
 ```
 
-The script will substitute the placeholders with the input values and launch the EMR cluster.
+The script will substitute the placeholders in the configuration files with the input values and will launch the EMR cluster.
 
 > Note: All the input variable values must be of type `str`. Based on the placeholder definition in yaml files they will be treated as string or integer.
 
@@ -37,10 +37,10 @@ e.g.
 BidPrice: ${BID_PRICE} 
 ```
 
-Here, the value will be substituted as-is. If the value is a number then it will be treated as an integer otherwise a string
+Here, the value will be substituted as-is. If the placeholder value is a number then it will be treated as an integer otherwise a string
 
 ```yaml
 BidPrice: '${BID_PRICE}' 
 ```
 
-Here, we explicitly define the value as a string by surrounding the placeholder within single quotes.
+Here, we explicitly define the value as a string by surrounding the placeholder within single quotes. So, even if the placeholder value is an integer it will be treated as a string.
