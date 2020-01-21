@@ -16,7 +16,7 @@ Emr:
             's3://elasticmapreduce/amiroller/AWSJavaClientRuntime-${VERSION}.jar']
 ```
 
-where the placeholders are ENVIRONMENT & VERSION.
+where the placeholders defined are ENVIRONMENT & VERSION.
 
 When invoking the script, you will have to pass the placeholder values as a dict:
 
@@ -27,4 +27,4 @@ When invoking the script, you will have to pass the placeholder values as a dict
 }
 ```
 
-Script will substitute the placeholders with input values and will create the EMR cluster.
+The script will substitute the placeholders with the input values and launch the EMR cluster.
