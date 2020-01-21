@@ -66,3 +66,9 @@ if __name__ == "__main__":
     )
 
 ```
+
+## AWS Credentials
+
+If you are running this package as part of your lambda function or in an EC2 instance then it will use the role attached to provision EMR clusters.
+
+Otherwise, you have to configure the AWS credentials in your environment variables.
