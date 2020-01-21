@@ -18,6 +18,8 @@ Emr:
 
 where the placeholders defined are ENVIRONMENT & VERSION.
 
+> Note: Placeholder names must match regex \${([A-Z_0-9]*)}
+
 When invoking the script, you will have to pass the placeholder values as a dict:
 
 ```python
@@ -44,3 +46,11 @@ BidPrice: '${BID_PRICE}'
 ```
 
 Here, we explicitly define the value as a string by surrounding the placeholder within single quotes. So, even if the placeholder value is an integer it will be treated as a string.
+
+### Runtime Placeholders
+
+Apart from the custom placeholders that you define, below runtime placeholders are also available. Values for these placeholders will be substituted in the configuration files based on the information that's available at that point of time.
+
+| Placeholder Name   | Description  |
+| ------ | ------ |
+|REGION | Region for which the cluster is being created|
