@@ -4,6 +4,12 @@ You can refer this [guide](https://learnxinyminutes.com/docs/yaml/) to learn YAM
 
 > YAML configuration files follow run_job_flow syntax definition in boto3 library documentation - https://boto3.readthedocs.io/en/latest/reference/services/emr.html#EMR.Client.run_job_flow
 
+All job flow definitions need to be specified under `emr` key.
+
+To provide flexibility and re-usability, define job flow definitions which will be the same across all environments in `default.yaml` configuration file and any environment specific definitions in separate configuration files.
+
+You can then provide these configuration files to the script which will then merge the properties to create EMR cluster with the consolidated definition.
+
 We currently support only below job flow definitions -
 
     1. EMR Name
@@ -39,7 +45,8 @@ Applications=[
 We will define the above in our yaml config as follows -
 
 ```yaml
-Applications:
+emr:
+  Applications:
     - Name: Spark
       Version: 2.2.0
     - Name: Ganglia
